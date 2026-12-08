@@ -1,0 +1,10 @@
+.env
+logs/*
+!logs/.gitkeep
+output/*
+!output/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+credentials.json
+*.json.key

@@ -1,0 +1,12 @@
+[INFO] Reading Shopify export: orders_export.csv
+[INFO] Found 84 orders (121 line items)
+[INFO] Mode: excel (offline) -> output/shopify-dashboard.xlsx
+[INFO] Orders: 8 new, 11 updated, 65 unchanged
+[INFO] Net sales: $4,675.00 | Avg order: $58.44 | Best day: 2026-11-28 ($510.79)
+[INFO] Top product: Stoneware Serving Bowl
+[WARNING] #1014 (Chris Evans): Payment pending
+[WARNING] #1017 (Tyler Morgan): Payment pending
+[WARNING] #1021 (Tyler Morgan): Not shipped for 13 days
+[WARNING] #1051 (Chris Evans): Not shipped for 6 days
+[WARNING] #1080 (Grace Liu): Payment pending
+[INFO] Done: 5 tabs updated -> output\shopify-dashboard.xlsx

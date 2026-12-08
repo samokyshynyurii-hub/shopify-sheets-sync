@@ -1,0 +1,93 @@
+{
+  "brand": "Shopify → Sheets",
+  "thumbnail_scene": 4,
+  "scenes": [
+    {
+      "type": "title",
+      "duration": 5,
+      "title": "Still building your sales report by hand?",
+      "subtitle": "Export from Shopify. Fix the columns. Copy. Sum. Repeat — every week.",
+      "caption": "Store owners lose hours on spreadsheets"
+    },
+    {
+      "type": "bullets",
+      "duration": 6,
+      "title": "One click instead",
+      "items": [
+        "Reads your Shopify orders export",
+        "Fixes the messy rows into clean orders",
+        "Updates your Google Sheet: 5 ready tabs",
+        "Flags late shipments and pending payments"
+      ],
+      "caption": "Your sales dashboard, always up to date"
+    },
+    {
+      "type": "table",
+      "duration": 8,
+      "title": "1. Shopify's export is messy",
+      "csv": "../orders_export.csv",
+      "columns": ["Name", "Financial Status", "Total", "Lineitem quantity", "Lineitem name", "Shipping City"],
+      "max_rows": 8,
+      "highlight": {"column": "Total", "empty": true},
+      "note": "One row per product — totals only on the first row",
+      "caption": "Exactly what Shopify gives you (demo store data)"
+    },
+    {
+      "type": "terminal",
+      "duration": 10,
+      "title": "2. One command",
+      "command": "python src/main.py",
+      "output_file": "run_output.txt"
+    },
+    {
+      "type": "table",
+      "duration": 8,
+      "title": "3. Summary tab",
+      "csv": "summary.csv",
+      "columns": ["Metric", "Value"],
+      "max_rows": 9,
+      "note": "+ the 5 orders that need attention, listed by name",
+      "note_color": "warn",
+      "caption": "Everything you check every morning, on one tab"
+    },
+    {
+      "type": "table",
+      "duration": 7,
+      "title": "4. Daily sales — ready for a chart",
+      "csv": "daily_sales.csv",
+      "columns": ["Date", "Orders", "Units", "Net Sales", "Avg Order"],
+      "max_rows": 10,
+      "caption": "See your Black Friday spike at a glance"
+    },
+    {
+      "type": "table",
+      "duration": 7,
+      "title": "5. Best-selling products",
+      "csv": "top_products.csv",
+      "columns": ["SKU", "Product", "Orders", "Units", "Gross Sales"],
+      "max_rows": 8,
+      "note": "Run it again anytime — new orders added, no duplicates",
+      "note_color": "accent",
+      "caption": "Know what to restock first"
+    },
+    {
+      "type": "bullets",
+      "duration": 6,
+      "title": "Built around your store",
+      "items": [
+        "Shopify · Etsy · Amazon · WooCommerce",
+        "Google Sheets or Excel",
+        "Runs every morning on its own",
+        "Your columns, your reports"
+      ],
+      "caption": "I adapt it to the numbers you care about"
+    },
+    {
+      "type": "cta",
+      "duration": 6,
+      "title": "Get your evenings back",
+      "subtitle": "I build custom spreadsheet and order automation for small online stores.",
+      "button": "Message me — let's automate your reports"
+    }
+  ]
+}
