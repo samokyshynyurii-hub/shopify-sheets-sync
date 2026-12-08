@@ -5,10 +5,6 @@ Google Sheet with every order, daily sales, best-selling products, and a list of
 
 Built for small Shopify stores that track sales in spreadsheets by hand.
 
-[![Shopify → Sheets demo video (1 min)](media/shopify-sheets-thumbnail.png)](media/shopify-sheets-demo.mp4)
-
-
-
 https://github.com/user-attachments/assets/66d7f033-1687-40d7-9863-346996bdcc1d
 
 
