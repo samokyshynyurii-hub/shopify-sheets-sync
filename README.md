@@ -7,7 +7,11 @@ Built for small Shopify stores that track sales in spreadsheets by hand.
 
 [![Shopify → Sheets demo video (1 min)](media/shopify-sheets-thumbnail.png)](media/shopify-sheets-demo.mp4)
 
-▶ [Watch the 1-minute demo](media/shopify-sheets-demo.mp4)
+
+
+https://github.com/user-attachments/assets/66d7f033-1687-40d7-9863-346996bdcc1d
+
+
 
 ## What it does
 
