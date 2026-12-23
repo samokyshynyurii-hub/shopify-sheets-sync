@@ -39,6 +39,7 @@ ORDER_COLS = ["Order", "Date", "Customer", "Email", "City", "State", "Items",
 LINE_COLS = ["Order", "Date", "SKU", "Product", "Qty", "Price", "Line Total"]
 DAILY_COLS = ["Date", "Orders", "Units", "Net Sales", "Avg Order"]
 TOP_COLS = ["SKU", "Product", "Orders", "Units", "Gross Sales"]
+TAB_ORDER = ["Summary", "Orders", "Daily Sales", "Top Products", "Line Items"]
 MONEY = {"Subtotal", "Discount", "Shipping", "Tax", "Total", "Refunded", "Net Sales",
          "Price", "Line Total", "Avg Order", "Gross Sales"}
 
@@ -246,8 +247,7 @@ class ExcelStore:
             ws.auto_filter.ref = ws.dimensions
 
     def save(self):
-        order = ["Summary", "Orders", "Daily Sales", "Top Products", "Line Items"]
-        self.wb._sheets.sort(key=lambda s: order.index(s.title) if s.title in order else 99)
+        self.wb._sheets.sort(key=lambda s: TAB_ORDER.index(s.title) if s.title in TAB_ORDER else 99)
         self.wb.active = 0
         self.wb.save(self.path)
         return str(self.path.relative_to(ROOT))
@@ -263,6 +263,9 @@ class SheetsStore:
             raise SystemExit(f"Google credentials file not found: {creds} (see README, step 'Google Sheets')")
         self.gc = gspread.service_account(filename=str(creds))
         self.sh = self.gc.open_by_key(sheet_id)
+        # a brand-new spreadsheet has one empty default tab, named differently in every language
+        tabs = self.sh.worksheets()
+        self.default_tab = tabs[0] if len(tabs) == 1 and tabs[0].title not in TAB_ORDER else None
 
     def _ws(self, tab: str, create: bool):
         import gspread
@@ -284,22 +287,33 @@ class SheetsStore:
         ws.resize(rows=max(len(rows) + 1, 2), cols=len(header))
         # RAW keeps dates as text, so they read back unchanged on the next sync
         ws.update([header] + rows, "A1", value_input_option="RAW")
-        ws.format("1:1", {"textFormat": {"bold": True, "foregroundColor": {"red": 1, "green": 1, "blue": 1}},
-                          "backgroundColor": {"red": 0.12, "green": 0.23, "blue": 0.37}})
-        ws.freeze(rows=1)
+        last = chr(ord("A") + len(header) - 1)
+        formats = [
+            {"range": "1:1", "format": {
+                "textFormat": {"bold": True, "foregroundColor": {"red": 1, "green": 1, "blue": 1}},
+                "backgroundColor": {"red": 0.12, "green": 0.23, "blue": 0.37}}},
+            # remove highlights left from the previous sync
+            {"range": f"A2:{last}{max(len(rows) + 1, 2)}",
+             "format": {"backgroundColor": {"red": 1, "green": 1, "blue": 1}}},
+        ]
         for i, col in enumerate(header):
             if col in MONEY:
                 letter = chr(ord("A") + i)
-                ws.format(f"{letter}2:{letter}", {"numberFormat": {"type": "CURRENCY", "pattern": "$#,##0.00"}})
+                formats.append({"range": f"{letter}2:{letter}",
+                                "format": {"numberFormat": {"type": "CURRENCY", "pattern": "$#,##0.00"}}})
+        if "Alert" in header:
+            alert_col = header.index("Alert")
+            for n, row in enumerate(rows, start=2):
+                if row[alert_col]:
+                    formats.append({"range": f"A{n}:{last}{n}",
+                                    "format": {"backgroundColor": {"red": 0.99, "green": 0.89, "blue": 0.88}}})
+        ws.batch_format(formats)
+        ws.freeze(rows=1)
 
     def save(self):
-        try:  # keep Summary as the first tab
-            self.sh.reorder_worksheets([self.sh.worksheet(t) for t in
-                                        ["Summary", "Orders", "Daily Sales", "Top Products", "Line Items"]])
-            default = self.sh.worksheet("Sheet1")
-            self.sh.del_worksheet(default)
-        except Exception:
-            pass
+        self.sh.reorder_worksheets([self.sh.worksheet(t) for t in TAB_ORDER])  # Summary first
+        if self.default_tab and not any(any(r) for r in self.default_tab.get_all_values()):
+            self.sh.del_worksheet(self.default_tab)
         return self.sh.url
 
 
